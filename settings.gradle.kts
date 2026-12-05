@@ -24,4 +24,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "Famous Quote Quiz"
 include(":app")
+include(":domain")
+include(":data")
+include(":mockserver")
  
