@@ -18,7 +18,12 @@ kotlin {
 }
 
 dependencies {
-    implementation(libs.kotlinx.coroutines.core)
+    // api: Flow appears in the public repository interfaces, so consumers need it too.
+    api(libs.kotlinx.coroutines.core)
+    // Plain Java annotations (@Inject, @Singleton): lets Hilt create use cases without
+    // the domain module depending on Hilt or Android.
+    api(libs.javax.inject)
 
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
 }
