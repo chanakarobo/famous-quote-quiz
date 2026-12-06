@@ -4,7 +4,7 @@ object MockServerConfig {
     const val HOST = "mock.famousquotequiz.local"
     const val BASE_URL = "https://$HOST/"
 
-    internal const val USERNAME = "test1"
+    internal const val USERNAME = "candidate"
     internal const val PASSWORD = "quiz2026"
 
     internal const val ACCESS_TOKEN_LIFETIME_MS = 60_000L
