@@ -17,3 +17,7 @@ internal annotation class AuthenticatedClient
 @Qualifier
 @Retention(AnnotationRetention.BINARY)
 internal annotation class TokenStore
+
+@Qualifier
+@Retention(AnnotationRetention.BINARY)
+internal annotation class AppPrefs
