@@ -44,6 +44,7 @@ internal object NetworkModule {
             .apply { serverInterceptors.forEach(::addInterceptor) }
             .build()
 
+    @Provides
     @Singleton
     fun provideAuthApi(
         @PublicClient client: OkHttpClient,
