@@ -29,6 +29,7 @@ class MockServerInterceptor internal constructor(
     private val random: Random,
 ) : Interceptor {
 
+
     constructor(context: Context, networkSimulator: NetworkSimulator) : this(
         assets = context.applicationContext.assets,
         tokenStore = MockTokenStore(
