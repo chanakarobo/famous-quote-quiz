@@ -3,6 +3,7 @@
 // The only contract between it and the app is the JSON it returns.
 plugins {
     alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -22,5 +23,9 @@ android {
 }
 
 dependencies {
+    // api: MockServerInterceptor is an okhttp3.Interceptor, so the app needs OkHttp to plug it in.
+    api(libs.okhttp)
+    implementation(libs.kotlinx.serialization.json)
+
     testImplementation(libs.junit)
 }
