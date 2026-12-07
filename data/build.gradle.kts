@@ -1,5 +1,3 @@
-// Data layer: network, database, preferences and repository implementations.
-// Depends on :domain (implements its interfaces); knows nothing about the UI.
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.serialization)
@@ -23,8 +21,6 @@ android {
     }
 }
 
-// Room writes the database schema as JSON on every build. Keeping these files in Git lets
-// us see what changed between versions and write correct migrations later.
 ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
 }
