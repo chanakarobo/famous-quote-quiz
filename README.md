@@ -1,6 +1,6 @@
 ## Run it
 
-1. Open the project in Android Studio and run the `app` configuration (debug).
+1. Open the project in Android Studio and run the :app configuration (debug).
 2. Log in with **`candidate` / `quiz2026`**.
 
 ## Modules
