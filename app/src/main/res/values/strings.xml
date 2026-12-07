@@ -32,4 +32,24 @@
     <string name="quiz_retry">Retry</string>
     <string name="quiz_error_no_connection">Quotes could not be loaded. Check your internet connection and try again</string>
     <string name="quiz_error_server">Quotes could not be loaded because of a server problem. Please try again</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_multiple_choice_title">Multiple choice mode</string>
+    <string name="settings_multiple_choice_description">Off: answer Yes or No. On: pick the author from three options. Changing it starts a new quiz</string>
+
+    <string name="profile_title">Profile</string>
+    <string name="profile_name">Name</string>
+    <string name="profile_username">Username</string>
+    <string name="profile_email">Email</string>
+    <string name="profile_sessions_played">Sessions played</string>
+    <string name="profile_best_score">Best score</string>
+    <string name="profile_best_score_value">%1$d / %2$d</string>
+    <string name="profile_logout">Log out</string>
+    <string name="profile_logout_confirm_title">Log out?</string>
+    <string name="profile_logout_confirm_message">Your quiz in progress will be discarded</string>
+    <string name="profile_logout_confirm">Log out</string>
+    <string name="profile_logout_cancel">Cancel</string>
+    <string name="profile_error_no_connection">Profile could not be loaded. Check your internet connection and try again</string>
+    <string name="profile_error_server">Profile could not be loaded because of a server problem. Please try again</string>
+    <string name="profile_retry">Retry</string>
 </resources>
