@@ -42,9 +42,13 @@ fun ProfileScreen(
 }
 
 @Composable
-private fun ProfileContent(state: ProfileState, onIntent: (ProfileIntent) -> Unit, modifier: Modifier = Modifier) {
+private fun ProfileContent(
+    state: ProfileState,
+    onIntent: (ProfileIntent) -> Unit,
+    modifier: Modifier = Modifier
+) {
     Column(
-        modifier
+        modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(24.dp),
@@ -54,9 +58,10 @@ private fun ProfileContent(state: ProfileState, onIntent: (ProfileIntent) -> Uni
         when (val profile = state.profile) {
             ProfileLoad.Loading -> CircularProgressIndicator()
             is ProfileLoad.Failed -> {
-                Text(stringResource(profile.messageRes), textAlign = TextAlign.Center)
-                Button(onClick = { onIntent(ProfileIntent.Retry) }) { Text(stringResource(R.string.profile_retry)) }
+                Text(text = stringResource(profile.messageRes), textAlign = TextAlign.Center)
+                Button(onClick = { onIntent(ProfileIntent.Retry) }) { Text(text = stringResource(R.string.profile_retry)) }
             }
+
             is ProfileLoad.Loaded -> InfoCard {
                 InfoRow(R.string.profile_name, "${profile.user.firstName} ${profile.user.lastName}")
                 InfoRow(R.string.profile_username, profile.user.username)
@@ -68,14 +73,20 @@ private fun ProfileContent(state: ProfileState, onIntent: (ProfileIntent) -> Uni
             InfoRow(R.string.profile_sessions_played, state.stats.sessionsPlayed.toString())
             InfoRow(
                 R.string.profile_best_score,
-                stringResource(R.string.profile_best_score_value, state.stats.bestScore, QuizSession.QUESTIONS_PER_SESSION),
+                stringResource(
+                    R.string.profile_best_score_value,
+                    state.stats.bestScore,
+                    QuizSession.QUESTIONS_PER_SESSION
+                ),
             )
         }
 
         OutlinedButton(
             onClick = { onIntent(ProfileIntent.LogoutClicked) },
             enabled = !state.isLoggingOut,
-            modifier = Modifier.widthIn(max = 480.dp).fillMaxWidth(),
+            modifier = Modifier
+                .widthIn(max = 480.dp)
+                .fillMaxWidth(),
         ) { Text(stringResource(R.string.profile_logout)) }
     }
 
@@ -100,8 +111,16 @@ private fun ProfileContent(state: ProfileState, onIntent: (ProfileIntent) -> Uni
 
 @Composable
 private fun InfoCard(content: @Composable () -> Unit) {
-    Card(Modifier.widthIn(max = 480.dp).fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) { content() }
+    Card(
+        modifier = Modifier
+            .widthIn(max = 480.dp)
+            .fillMaxWidth()
+    ) {
+        Column(
+            modifier =
+                Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) { content() }
     }
 }
 
@@ -119,7 +138,9 @@ private val previewUser = User(1, "candidate", "candidate@flatrock.com", "Chanak
 @Composable
 private fun ProfileLoadedPreview() {
     FamousQuoteQuizTheme {
-        ProfileContent(ProfileState(ProfileLoad.Loaded(previewUser), PlayerStats(5, 8)), onIntent = {})
+        ProfileContent(
+            ProfileState(ProfileLoad.Loaded(previewUser), PlayerStats(sessionsPlayed = 5, bestScore = 8)),
+            onIntent = {})
     }
 }
 
@@ -128,7 +149,10 @@ private fun ProfileLoadedPreview() {
 private fun ProfileFailedPreview() {
     FamousQuoteQuizTheme {
         ProfileContent(
-            ProfileState(ProfileLoad.Failed(R.string.profile_error_no_connection), PlayerStats(5, 8)),
+            ProfileState(
+                ProfileLoad.Failed(R.string.profile_error_no_connection),
+                PlayerStats(sessionsPlayed = 5, bestScore = 8)
+            ),
             onIntent = {},
         )
     }
@@ -139,7 +163,11 @@ private fun ProfileFailedPreview() {
 private fun ProfileLogoutDialogPreview() {
     FamousQuoteQuizTheme {
         ProfileContent(
-            ProfileState(ProfileLoad.Loaded(previewUser), PlayerStats(5, 8), showLogoutConfirmation = true),
+            ProfileState(
+                ProfileLoad.Loaded(previewUser),
+                PlayerStats(sessionsPlayed = 5, bestScore = 8),
+                showLogoutConfirmation = true
+            ),
             onIntent = {},
         )
     }

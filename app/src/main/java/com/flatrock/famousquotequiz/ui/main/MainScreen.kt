@@ -123,17 +123,17 @@ private fun MainContent(
     @Composable
     fun TabIcon(tab: Tab) {
         if (tab.route == ProfileRoute && showProfileBadge) {
-            BadgedBox(badge = { Badge() }) { Icon(tab.icon, contentDescription = null) }
+            BadgedBox(badge = { Badge() }) { Icon(imageVector = tab.icon, contentDescription = null) }
         } else {
-            Icon(tab.icon, contentDescription = null)
+            Icon(imageVector = tab.icon, contentDescription = null)
         }
     }
 
     val titleRes = tabs.firstOrNull { isSelected(it.route) }?.labelRes ?: R.string.app_name
 
     Scaffold(
-        topBar = { AppTopBar(titleRes) },
-        snackbarHost = { SnackbarHost(snackBarHostState) },
+        topBar = { AppTopBar(titleRes = titleRes) },
+        snackbarHost = { SnackbarHost(hostState = snackBarHostState) },
         bottomBar = {
             NavigationBar {
                 tabs.forEach { tab ->

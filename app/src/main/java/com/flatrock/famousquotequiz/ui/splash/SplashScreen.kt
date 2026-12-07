@@ -37,7 +37,8 @@ fun SplashScreen(
 @Composable
 private fun SplashContent() {
     Column(
-        Modifier.fillMaxSize(),
+        modifier =
+            Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
