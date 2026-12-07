@@ -67,27 +67,34 @@ private fun LoginContent(state: LoginState, onIntent: (LoginIntent) -> Unit) {
 
     Scaffold(topBar = { AppTopBar(R.string.login_screen_title) }) { innerPadding ->
         BoxWithConstraints(
-            Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .consumeWindowInsets(innerPadding)
-                .imePadding()
-        ) {
-            Column(
+            modifier =
                 Modifier
                     .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .heightIn(min = maxHeight)
-                    .padding(24.dp),
+                    .padding(innerPadding)
+                    .consumeWindowInsets(innerPadding)
+                    .imePadding()
+        ) {
+            Column(
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState())
+                        .heightIn(min = maxHeight)
+                        .padding(24.dp),
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Column(
-                    Modifier.widthIn(max = 400.dp).fillMaxWidth(),
+                    Modifier
+                        .widthIn(max = 400.dp)
+                        .fillMaxWidth(),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Text(stringResource(R.string.login_title), style = MaterialTheme.typography.headlineMedium)
-    
+                    Text(
+                        stringResource(R.string.login_title),
+                        style = MaterialTheme.typography.headlineMedium
+                    )
+
                     OutlinedTextField(
                         value = state.username,
                         onValueChange = { onIntent(LoginIntent.UsernameChanged(it)) },
@@ -100,7 +107,7 @@ private fun LoginContent(state: LoginState, onIntent: (LoginIntent) -> Unit) {
                         enabled = !state.isLoading,
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
                     )
-    
+
                     OutlinedTextField(
                         value = state.password,
                         onValueChange = { onIntent(LoginIntent.PasswordChanged(it)) },
@@ -125,9 +132,9 @@ private fun LoginContent(state: LoginState, onIntent: (LoginIntent) -> Unit) {
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                         keyboardActions = KeyboardActions(onDone = { onIntent(LoginIntent.Submit) }),
                     )
-    
+
                     state.loginError?.let { ErrorLabel(it) }
-    
+
                     Button(
                         onClick = { onIntent(LoginIntent.Submit) },
                         enabled = !state.isLoading,
@@ -189,6 +196,11 @@ private fun LoginFailedPreview() {
 @Composable
 private fun LoginLoadingPreview() {
     FamousQuoteQuizTheme {
-        LoginContent(state = LoginState(username = "candidate", password = "quiz2026", isLoading = true), onIntent = {})
+        LoginContent(
+            state = LoginState(
+                username = "candidate",
+                password = "quiz2026",
+                isLoading = true
+            ), onIntent = {})
     }
 }

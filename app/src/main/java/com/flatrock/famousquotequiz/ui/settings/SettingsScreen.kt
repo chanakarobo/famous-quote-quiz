@@ -35,9 +35,13 @@ fun SettingsScreen(
 }
 
 @Composable
-private fun SettingsContent(state: SettingsState, onIntent: (SettingsIntent) -> Unit, modifier: Modifier = Modifier) {
+private fun SettingsContent(
+    state: SettingsState,
+    onIntent: (SettingsIntent) -> Unit,
+    modifier: Modifier = Modifier
+) {
     Column(
-        modifier
+        modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(24.dp),
@@ -45,7 +49,9 @@ private fun SettingsContent(state: SettingsState, onIntent: (SettingsIntent) -> 
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Row(
-            Modifier.widthIn(max = 480.dp).fillMaxWidth(),
+            modifier = Modifier
+                .widthIn(max = 480.dp)
+                .fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
