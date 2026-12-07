@@ -23,6 +23,7 @@ class MainActivity : ComponentActivity() {
                 Surface(Modifier.fillMaxSize()) {
                     Box(Modifier.fillMaxSize()) {
                         AppNavHost()
+                        // added debug-overlay as assessment requirement
                         DebugOverlay()
                     }
                 }
