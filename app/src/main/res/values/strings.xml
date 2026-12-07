@@ -16,4 +16,20 @@
     <string name="login_error_invalid_credentials">Wrong username or password</string>
     <string name="login_error_no_connection">No internet connection. Check it and try again</string>
     <string name="login_error_server">Something went wrong on the server. Please try again</string>
+
+    <string name="quiz_progress">Question %1$d of %2$d</string>
+    <string name="quiz_score">Score: %1$d</string>
+    <string name="quiz_binary_prompt">Did %1$s say this?</string>
+    <string name="quiz_yes">Yes</string>
+    <string name="quiz_no">No</string>
+    <string name="quiz_multiple_choice_prompt">Who said this?</string>
+    <string name="quiz_dialog_correct">Correct! The right answer is: %1$s</string>
+    <string name="quiz_dialog_wrong">Sorry, you are wrong! The right answer is: %1$s</string>
+    <string name="quiz_dialog_ok">OK</string>
+    <string name="quiz_finished_title">Quiz finished</string>
+    <string name="quiz_finished_score">Your score: %1$d / %2$d</string>
+    <string name="quiz_start_again">Start again</string>
+    <string name="quiz_retry">Retry</string>
+    <string name="quiz_error_no_connection">Quotes could not be loaded. Check your internet connection and try again</string>
+    <string name="quiz_error_server">Quotes could not be loaded because of a server problem. Please try again</string>
 </resources>
