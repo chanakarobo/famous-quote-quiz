@@ -13,7 +13,6 @@ sealed interface Question {
         val suggestedAuthor: String,
     ) : Question {
         override fun isCorrect(answer: Answer): Boolean {
-            // Throw the exception if given answer not valid
             require(answer is Answer.YesNo) { "Binary question needs a YesNo answer, got $answer" }
             return answer.isYes == (suggestedAuthor == quote.author)
         }
@@ -24,7 +23,6 @@ sealed interface Question {
         val options: List<String>,
     ) : Question {
         override fun isCorrect(answer: Answer): Boolean {
-            // Throw the exception if given answer not valid
             require(answer is Answer.Choice) { "Multiple choice question needs a Choice answer, got $answer" }
             return answer.author == quote.author
         }

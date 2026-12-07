@@ -44,24 +44,16 @@ private fun SettingsContent(state: SettingsState, onIntent: (SettingsIntent) -> 
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text(
-            stringResource(R.string.settings_title),
-            style = MaterialTheme.typography.headlineMedium,
-            modifier = Modifier.widthIn(max = 480.dp).fillMaxWidth(),
-        )
-
         Row(
             Modifier.widthIn(max = 480.dp).fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(stringResource(R.string.settings_multiple_choice_title), style = MaterialTheme.typography.titleMedium)
-                Text(
-                    stringResource(R.string.settings_multiple_choice_description),
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
+            Text(
+                stringResource(R.string.settings_multiple_choice_title),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.weight(1f),
+            )
             Switch(
                 checked = state.mode == QuizMode.MULTIPLE_CHOICE,
                 onCheckedChange = { checked ->

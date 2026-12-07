@@ -32,8 +32,6 @@ internal class QuoteRepositoryImpl @Inject constructor(
             skip += page.quotes.size
         } while (page.quotes.isNotEmpty() && skip < page.total)
 
-        // saved only when every page arrived: the database holds either no quotes or all of them
-        // never a half-downloaded set.
         quoteDao.replaceAll(downloaded.map { it.toEntity() })
         return DataResult.Success(Unit)
     }

@@ -14,7 +14,6 @@ import javax.inject.Inject
 @HiltViewModel
 class LoginViewModel @Inject constructor(
     private val login: LoginUseCase,
-    // survives process death so typed text is restored
     private val savedStateHandle: SavedStateHandle,
 ) : MviViewModel<LoginState, LoginIntent, LoginEffect>(
     LoginState(

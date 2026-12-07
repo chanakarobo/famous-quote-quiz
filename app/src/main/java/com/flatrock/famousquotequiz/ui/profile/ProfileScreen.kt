@@ -51,12 +51,6 @@ private fun ProfileContent(state: ProfileState, onIntent: (ProfileIntent) -> Uni
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text(
-            stringResource(R.string.profile_title),
-            style = MaterialTheme.typography.headlineMedium,
-            modifier = Modifier.widthIn(max = 480.dp).fillMaxWidth(),
-        )
-
         when (val profile = state.profile) {
             ProfileLoad.Loading -> CircularProgressIndicator()
             is ProfileLoad.Failed -> {
@@ -119,7 +113,7 @@ private fun InfoRow(labelRes: Int, value: String) {
     }
 }
 
-private val previewUser = User(1, "candidate", "candidate@example.com", "Chanaka", "Perera")
+private val previewUser = User(1, "candidate", "candidate@flatrock.com", "Chanaka", "Perera")
 
 @Preview(showBackground = true)
 @Composable

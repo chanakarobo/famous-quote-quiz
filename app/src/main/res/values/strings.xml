@@ -5,7 +5,8 @@
     <string name="tab_profile">Profile</string>
     <string name="new_quiz_started">New quiz started</string>
 
-    <string name="login_title">Welcome back</string>
+    <string name="login_title">Login here</string>
+    <string name="login_screen_title">Login</string>
     <string name="login_username_label">Username</string>
     <string name="login_username_hint">Enter your username</string>
     <string name="login_password_label">Password</string>
@@ -19,7 +20,7 @@
 
     <string name="quiz_progress">Question %1$d of %2$d</string>
     <string name="quiz_score">Score: %1$d</string>
-    <string name="quiz_binary_prompt">Did %1$s say this?</string>
+    <string name="quiz_binary_prompt">Did “%1$s” say this?</string>
     <string name="quiz_yes">Yes</string>
     <string name="quiz_no">No</string>
     <string name="quiz_multiple_choice_prompt">Who said this?</string>
@@ -35,7 +36,6 @@
 
     <string name="settings_title">Settings</string>
     <string name="settings_multiple_choice_title">Multiple choice mode</string>
-    <string name="settings_multiple_choice_description">Off: answer Yes or No. On: pick the author from three options. Changing it starts a new quiz</string>
 
     <string name="profile_title">Profile</string>
     <string name="profile_name">Name</string>
@@ -52,4 +52,7 @@
     <string name="profile_error_no_connection">Profile could not be loaded. Check your internet connection and try again</string>
     <string name="profile_error_server">Profile could not be loaded because of a server problem. Please try again</string>
     <string name="profile_retry">Retry</string>
+
+    <string name="login_show_password">Show password</string>
+    <string name="login_hide_password">Hide password</string>
 </resources>

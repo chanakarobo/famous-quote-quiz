@@ -25,14 +25,14 @@ class QuestionGenerator(private val random: Random) {
         }
     }
 
-    // suggests the right author about half of the time, so "Yes" and "No" are equally likely
+    // suggests the right author about half of the time
     private fun binaryQuestion(quote: Quote, wrongAuthors: List<String>): Question.Binary {
         val suggestCorrect = random.nextBoolean()
         val suggested = if (suggestCorrect) quote.author else wrongAuthors.random(random)
         return Question.Binary(quote, suggestedAuthor = suggested)
     }
 
-    // The right author plus two different wrong ones
+    // right author plus two different wrong ones
     private fun multipleChoiceQuestion(quote: Quote, wrongAuthors: List<String>): Question.MultipleChoice {
         val options = (wrongAuthors.shuffled(random).take(WRONG_OPTIONS) + quote.author).shuffled(random)
         return Question.MultipleChoice(quote, options)
@@ -40,8 +40,6 @@ class QuestionGenerator(private val random: Random) {
 
     companion object {
         private const val WRONG_OPTIONS = 2
-
-        // Distinct authors needed so every question has enough different wrong options
         fun minimumAuthors(mode: QuizMode): Int = when (mode) {
             QuizMode.BINARY -> 2
             QuizMode.MULTIPLE_CHOICE -> WRONG_OPTIONS + 1

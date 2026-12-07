@@ -1,8 +1,7 @@
 package com.flatrock.famousquotequiz.ui.main
 
-import android.content.res.Configuration
 import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
@@ -13,8 +12,6 @@ import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationRail
-import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -27,7 +24,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -38,6 +34,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.flatrock.famousquotequiz.R
+import com.flatrock.famousquotequiz.ui.components.AppTopBar
 import com.flatrock.famousquotequiz.ui.mvi.CollectEffects
 import com.flatrock.famousquotequiz.ui.navigation.ProfileRoute
 import com.flatrock.famousquotequiz.ui.navigation.QuizRoute
@@ -123,8 +120,6 @@ private fun MainContent(
     snackBarHostState: SnackbarHostState,
     content: @Composable () -> Unit,
 ) {
-    val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
-
     @Composable
     fun TabIcon(tab: Tab) {
         if (tab.route == ProfileRoute && showProfileBadge) {
@@ -134,36 +129,25 @@ private fun MainContent(
         }
     }
 
+    val titleRes = tabs.firstOrNull { isSelected(it.route) }?.labelRes ?: R.string.app_name
+
     Scaffold(
+        topBar = { AppTopBar(titleRes) },
         snackbarHost = { SnackbarHost(snackBarHostState) },
         bottomBar = {
-            if (!isLandscape) {
-                NavigationBar {
-                    tabs.forEach { tab ->
-                        NavigationBarItem(
-                            selected = isSelected(tab.route),
-                            onClick = { onTabClick(tab.route) },
-                            icon = { TabIcon(tab) },
-                            label = { Text(stringResource(tab.labelRes)) },
-                        )
-                    }
+            NavigationBar {
+                tabs.forEach { tab ->
+                    NavigationBarItem(
+                        selected = isSelected(tab.route),
+                        onClick = { onTabClick(tab.route) },
+                        icon = { TabIcon(tab) },
+                        label = { Text(stringResource(tab.labelRes)) },
+                    )
                 }
             }
         },
     ) { innerPadding ->
-        Row(Modifier.padding(innerPadding)) {
-            if (isLandscape) {
-                NavigationRail {
-                    tabs.forEach { tab ->
-                        NavigationRailItem(
-                            selected = isSelected(tab.route),
-                            onClick = { onTabClick(tab.route) },
-                            icon = { TabIcon(tab) },
-                            label = { Text(stringResource(tab.labelRes)) },
-                        )
-                    }
-                }
-            }
+        Box(Modifier.padding(innerPadding)) {
             content()
         }
     }
