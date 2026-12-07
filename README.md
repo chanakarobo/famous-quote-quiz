@@ -1,6 +1,6 @@
 ## Run it
 
-1. Open the project in Android Studio and run the :app configuration (debug).
+1. Open the project in Android Studio and run the `:app` configuration (debug).
 2. Log in with **`candidate` / `quiz2026`**.
 
 ## Modules
@@ -23,7 +23,7 @@ Screen ──Intent──► ViewModel ──► Use case ──► Repository �
 - **domain:** pure Kotlin. Models, use cases and repository interfaces. No Android code so the quiz rules can be unit tested with JUnit as well.
 - **data:** implements the repository interfaces with Retrofit, Room and DataStore.
 - **app:** Compose screens and ViewModels. Each screen has one immutable State, receives user actions as Intents, and sends one-time Effects.
-- :app and :data depend on :domain, and :domain depends on nothing.
+- `:app` and `:data` depend on `:domain`, and `:domain` depends on nothing.
 
 ## Key decisions
 
@@ -34,6 +34,6 @@ Screen ──Intent──► ViewModel ──► Use case ──► Repository �
 - **Offline-first:** quotes are downloaded once into Room in one transaction. After that the quiz works without network.
 - **Quiz state:** the running quiz is saved in Room, so it survives rotation and process death, including the open dialog.
 - **Cross-tab sync:** logout is observed as state one-time actions go through an event bus.
-- **DI:** Hilt, with :data classes kept internal behind domain interfaces.
+- **DI:** Hilt, with `:data` classes kept internal behind domain interfaces.
 
 
