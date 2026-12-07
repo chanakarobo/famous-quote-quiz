@@ -32,7 +32,7 @@ internal class AuthInterceptor @Inject constructor(
         val response = chain.proceed(request.withBearer(tokens?.accessToken))
         if (response.code != HTTP_UNAUTHORIZED || tokens == null) return response
 
-        // 401 the access token expired. get  a new one and try again, once.
+        // status 401 the access token expired
         val newAccessToken = try {
             refreshAccessToken(failedAccessToken = tokens.accessToken)
         } catch (e: IOException) {
@@ -47,11 +47,9 @@ internal class AuthInterceptor @Inject constructor(
         return chain.proceed(request.withBearer(newAccessToken))
     }
 
-    // returns the new access token, or null when the session ended.
     private fun refreshAccessToken(failedAccessToken: String): String? = synchronized(refreshLock) {
         val current = runBlocking { tokenStorage.read() } ?: return null
 
-        // another request got here first and already refreshed so just use its token
         if (current.accessToken != failedAccessToken) return current.accessToken
 
         refreshWithRetry(current.refreshToken)

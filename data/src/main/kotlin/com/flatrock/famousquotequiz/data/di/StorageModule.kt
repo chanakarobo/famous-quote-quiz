@@ -20,7 +20,7 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 internal object StorageModule {
 
-    // Only one DataStore instance exist per file so it should be @Singleton
+    // only one DataStore instance exist per file so it should be @Singleton
     @Provides
     @Singleton
     @TokenStore
@@ -37,8 +37,6 @@ internal object StorageModule {
             produceFile = { context.preferencesDataStoreFile("app_prefs") },
         )
 
-    // Both tables hold data that can be rebuilt (quotes are downloaded again, a quiz is
-    // restarted), so on a version change without a migration the database is simply recreated.
     @Provides
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): QuizDatabase =

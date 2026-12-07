@@ -11,7 +11,5 @@ sealed interface AppEvent {
 
 enum class LogoutReason {
     USER_REQUESTED,
-
-    // Access token expired and could not be refreshed
     SESSION_EXPIRED,
 }

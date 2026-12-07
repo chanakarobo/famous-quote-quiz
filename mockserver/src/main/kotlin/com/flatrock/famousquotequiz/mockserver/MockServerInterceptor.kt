@@ -162,7 +162,7 @@ class MockServerInterceptor internal constructor(
         val USER = UserJson(
             id = 1,
             username = MockServerConfig.USERNAME,
-            email = "candidate@example.com",
+            email = "candidate@flatrock.com",
             firstName = "Quiz",
             lastName = "Candidate",
         )

@@ -25,7 +25,6 @@ internal class QuizSessionRepositoryImpl @Inject constructor(
 
     override fun observeSession(): Flow<QuizSession?> = dao.observeJson().map(::decode)
 
-    override suspend fun getSession(): QuizSession? = decode(dao.getJson())
 
     override suspend fun saveSession(session: QuizSession) {
         mutex.withLock { write(session) }
