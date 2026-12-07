@@ -5,10 +5,10 @@
 
 ## Modules
 
-1.app
-2.data
-3.domain
-4.mock-server(mockserver a separate module for the in-app mock backend the assessment asks for)
+1. app
+2. data
+3. domain
+4. mock-server(mockserver a separate module for the in-app mock backend the assessment asks for)
 
 ## Architecture
 
