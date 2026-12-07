@@ -1,6 +1,4 @@
-// Fake backend that stands in for the remote server.
-// It sits outside the Clean Architecture layers: it must not depend on :domain or :data.
-// The only contract between it and the app is the JSON it returns.
+// fake backend that stands in for the remote server.
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.serialization)
@@ -23,9 +21,7 @@ android {
 }
 
 dependencies {
-    // api: MockServerInterceptor is an okhttp3.Interceptor, so the app needs OkHttp to plug it in.
     api(libs.okhttp)
     implementation(libs.kotlinx.serialization.json)
-
     testImplementation(libs.junit)
 }
