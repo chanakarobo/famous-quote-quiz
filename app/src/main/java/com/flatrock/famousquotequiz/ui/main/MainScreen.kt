@@ -42,9 +42,11 @@ import com.flatrock.famousquotequiz.ui.mvi.CollectEffects
 import com.flatrock.famousquotequiz.ui.navigation.ProfileRoute
 import com.flatrock.famousquotequiz.ui.navigation.QuizRoute
 import com.flatrock.famousquotequiz.ui.navigation.SettingsRoute
+import androidx.compose.ui.tooling.preview.Preview
 import com.flatrock.famousquotequiz.ui.profile.ProfileScreen
 import com.flatrock.famousquotequiz.ui.quiz.QuizScreen
 import com.flatrock.famousquotequiz.ui.settings.SettingsScreen
+import com.flatrock.famousquotequiz.ui.theme.FamousQuoteQuizTheme
 
 private data class Tab(
     val route: Any,
@@ -87,25 +89,45 @@ fun MainScreen(
         }
     }
 
-
+    // badge goes away after the Profile tab opened
     val onProfileTab = destination?.hasRoute<ProfileRoute>() == true
     LaunchedEffect(onProfileTab, state.showProfileBadge) {
         if (onProfileTab && state.showProfileBadge) viewModel.onIntent(MainIntent.ProfileOpened)
     }
 
-    fun openTab(route: Any) {
-        navController.navigate(route) {
-            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-            launchSingleTop = true
-            restoreState = true
+    MainContent(
+        showProfileBadge = state.showProfileBadge,
+        isSelected = { route -> destination?.hasRoute(route::class) == true },
+        onTabClick = { route ->
+            navController.navigate(route) {
+                popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                launchSingleTop = true
+                restoreState = true
+            }
+        },
+        snackBarHostState = snackBarHostState,
+    ) {
+        NavHost(navController = navController, startDestination = QuizRoute) {
+            composable<QuizRoute> { QuizScreen() }
+            composable<SettingsRoute> { SettingsScreen() }
+            composable<ProfileRoute> { ProfileScreen() }
         }
     }
+}
 
+@Composable
+private fun MainContent(
+    showProfileBadge: Boolean,
+    isSelected: (Any) -> Boolean,
+    onTabClick: (Any) -> Unit,
+    snackBarHostState: SnackbarHostState,
+    content: @Composable () -> Unit,
+) {
     val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
 
     @Composable
     fun TabIcon(tab: Tab) {
-        if (tab.route == ProfileRoute && state.showProfileBadge) {
+        if (tab.route == ProfileRoute && showProfileBadge) {
             BadgedBox(badge = { Badge() }) { Icon(tab.icon, contentDescription = null) }
         } else {
             Icon(tab.icon, contentDescription = null)
@@ -119,8 +141,8 @@ fun MainScreen(
                 NavigationBar {
                     tabs.forEach { tab ->
                         NavigationBarItem(
-                            selected = destination?.hasRoute(tab.route::class) == true,
-                            onClick = { openTab(tab.route) },
+                            selected = isSelected(tab.route),
+                            onClick = { onTabClick(tab.route) },
                             icon = { TabIcon(tab) },
                             label = { Text(stringResource(tab.labelRes)) },
                         )
@@ -134,19 +156,28 @@ fun MainScreen(
                 NavigationRail {
                     tabs.forEach { tab ->
                         NavigationRailItem(
-                            selected = destination?.hasRoute(tab.route::class) == true,
-                            onClick = { openTab(tab.route) },
+                            selected = isSelected(tab.route),
+                            onClick = { onTabClick(tab.route) },
                             icon = { TabIcon(tab) },
                             label = { Text(stringResource(tab.labelRes)) },
                         )
                     }
                 }
             }
-            NavHost(navController = navController, startDestination = QuizRoute) {
-                composable<QuizRoute> { QuizScreen() }
-                composable<SettingsRoute> { SettingsScreen() }
-                composable<ProfileRoute> { ProfileScreen() }
-            }
+            content()
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun MainContentPreview() {
+    FamousQuoteQuizTheme {
+        MainContent(
+            showProfileBadge = true,
+            isSelected = { it == QuizRoute },
+            onTabClick = {},
+            snackBarHostState = remember { SnackbarHostState() },
+        ) { QuizScreen() }
     }
 }
